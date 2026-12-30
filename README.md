@@ -1,1 +1,0 @@
-# rime-dayi-v8
