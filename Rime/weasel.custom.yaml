@@ -1,0 +1,7 @@
+# Weasel customization
+# encoding: utf-8
+patch:
+  style/horizontal: true
+  style/fullscreen: false
+  style/layout/align_type: left
+  style/font_face: Microsoft JhengHei

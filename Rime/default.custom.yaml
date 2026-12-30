@@ -1,0 +1,10 @@
+# Rime default customization
+# encoding: utf-8
+patch:
+  schema_list:
+    - schema: dayi4
+    - schema: dayi3
+  menu/page_size: 10
+  ascii_composer/good_old_caps_lock: true
+  ascii_composer/switch_key/Shift_L: clear
+  ascii_composer/switch_key/Shift_R: clear

@@ -1,0 +1,11 @@
+# Rime dictionary - dayi3 + V-8.0 two-code punctuation
+# encoding: utf-8
+---
+name: dayi3.extended
+version: "20261230"
+sort: original
+use_preset_vocabulary: false
+import_tables:
+  - dayi_punct
+  - dayi3
+...

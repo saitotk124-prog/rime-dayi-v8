@@ -1,0 +1,19 @@
+# Rime dictionary - Dayi V-8.0 two-code punctuation
+# encoding: utf-8
+---
+name: dayi_punct
+version: "20261230"
+sort: original
+use_preset_vocabulary: false
+...
+，	,m
+。	.m
+．	.m
+…	.m
+；	dm
+！	gm
+？	jm
+：	lm
+、	mm
+「	rm
+」	tm

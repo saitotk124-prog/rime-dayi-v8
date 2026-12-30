@@ -1,0 +1,208 @@
+# Rime schema settings
+# encoding: utf-8
+schema:
+  schema_id: dayi3
+  name: 大易三碼
+  version: '20261230'
+  description: '標準繁體中文大易三碼。碼表來源為 chinese-opendesktop/cin-tables。
+
+    '
+switches:
+- name: ascii_mode
+  reset: 0
+  states:
+  - 中文
+  - 英文
+- name: full_shape
+  reset: 0
+  states:
+  - 半形
+  - 全形
+engine:
+  processors:
+  - ascii_composer
+  - key_binder
+  - speller
+  - selector
+  - punctuator
+  - navigator
+  - express_editor
+  segmentors:
+  - ascii_segmentor
+  - abc_segmentor
+  - punct_segmentor
+  - fallback_segmentor
+  translators:
+  - punct_translator
+  - table_translator
+  filters:
+  - uniquifier
+menu:
+  page_size: 9
+  select_keys: '!@#$%^&*('
+  alternative_select_labels:
+  - ⇧1
+  - ⇧2
+  - ⇧3
+  - ⇧4
+  - ⇧5
+  - ⇧6
+  - ⇧7
+  - ⇧8
+  - ⇧9
+speller:
+  alphabet: 0123456789/.,;abcdefghijklmnopqrstuvwxyz
+  delimiter: ' '
+  max_code_length: 3
+  auto_select: false
+translator:
+  dictionary: dayi3
+  enable_charset_filter: false
+  enable_sentence: false
+  enable_encoder: false
+  encode_commit_history: false
+  enable_user_dict: false
+  enable_completion: false
+  preedit_format:
+  - xlit|0123456789/.,;abcdefghijklmnopqrstuvwxyz|__DAYI_ROOTS__|
+  comment_format:
+  - xform/^.*$//
+punctuator:
+  full_shape:
+    ' ':
+      commit: 　
+    <:
+      commit: ，
+    '>':
+      commit: 。
+    '?':
+    - ？
+    - ／
+    ':':
+    - ：
+    - ；
+    '''':
+      pair:
+      - ‘
+      - ’
+    '"':
+      pair:
+      - “
+      - ”
+    \:
+    - 、
+    - ＼
+    '[':
+    - 「
+    - 【
+    ']':
+    - 」
+    - 】
+  half_shape:
+    <:
+      commit: ，
+    '>':
+      commit: 。
+    '?':
+    - ？
+    - ／
+    ':':
+    - ：
+    - ；
+    '''':
+      pair:
+      - ‘
+      - ’
+    '"':
+      pair:
+      - “
+      - ”
+    \:
+    - 、
+    - \
+    '[':
+    - 「
+    - 【
+    ']':
+    - 」
+    - 】
+    _: ——
+key_binder:
+  bindings:
+  - when: composing
+    accept: Control+p
+    send: Up
+  - when: has_menu
+    accept: Page_Up
+    send: Page_Up
+  - when: has_menu
+    accept: Page_Down
+    send: Page_Down
+  - when: has_menu
+    accept: minus
+    send: Page_Up
+  - when: has_menu
+    accept: equal
+    send: Page_Down
+  - when: has_menu
+    accept: Shift+1
+    send: exclam
+  - when: has_menu
+    accept: KP_1
+    send: exclam
+  - when: has_menu
+    accept: Shift+2
+    send: at
+  - when: has_menu
+    accept: KP_2
+    send: at
+  - when: has_menu
+    accept: Shift+3
+    send: numbersign
+  - when: has_menu
+    accept: KP_3
+    send: numbersign
+  - when: has_menu
+    accept: Shift+4
+    send: dollar
+  - when: has_menu
+    accept: KP_4
+    send: dollar
+  - when: has_menu
+    accept: Shift+5
+    send: percent
+  - when: has_menu
+    accept: KP_5
+    send: percent
+  - when: has_menu
+    accept: Shift+6
+    send: asciicircum
+  - when: has_menu
+    accept: KP_6
+    send: asciicircum
+  - when: has_menu
+    accept: Shift+7
+    send: ampersand
+  - when: has_menu
+    accept: KP_7
+    send: ampersand
+  - when: has_menu
+    accept: Shift+8
+    send: asterisk
+  - when: has_menu
+    accept: KP_8
+    send: asterisk
+  - when: has_menu
+    accept: Shift+9
+    send: parenleft
+  - when: has_menu
+    accept: KP_9
+    send: parenleft
+ascii_composer:
+  switch_key:
+    Shift_L: commit_text
+    Shift_R: commit_text
+    Control_L: noop
+    Control_R: noop
+    Caps_Lock: clear
+    Eisu_toggle: clear
